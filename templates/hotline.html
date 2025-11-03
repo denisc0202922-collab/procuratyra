@@ -1,0 +1,111 @@
+{% extends 'layout.html' %}
+{% block title %}Прямая линия для предпринимателей{% endblock %}
+{% block content %}
+  <style>
+    .page-wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .page-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 16px; margin-bottom: 30px; text-align: center; }
+    .page-header h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    .page-header p { font-size: 18px; opacity: 0.9; }
+    .content-section { background: white; border-radius: 12px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .content-section h2 { color: #2d3748; margin-bottom: 20px; font-size: 24px; }
+    .contact-card { background: #e6fffa; border: 2px solid #38b2ac; border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
+    .contact-card h3 { color: #2c7a7b; font-size: 24px; margin-bottom: 15px; }
+    .phone-number { font-size: 28px; font-weight: 700; color: #2c7a7b; margin: 10px 0; }
+    .email { font-size: 18px; color: #2c7a7b; margin: 10px 0; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+    .info-card { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; }
+    .info-card h3 { color: #2d3748; margin-bottom: 10px; }
+    .info-card p { color: #4a5568; line-height: 1.6; }
+    .form-section { background: #f8fafc; border-radius: 8px; padding: 25px; margin: 20px 0; }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; margin-bottom: 5px; font-weight: 600; color: #4a5568; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .btn { background: #667eea; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn:hover { background: #5a67d8; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+    .stat-card { background: #667eea; color: white; padding: 20px; border-radius: 8px; text-align: center; }
+    .stat-number { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
+    .stat-label { font-size: 14px; opacity: 0.9; }
+  </style>
+
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>Прямая линия для предпринимателей</h1>
+      <p>Канал связи с Генеральным прокурором Российской Федерации</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>📞 Горячая линия</h3>
+      <div class="phone-number">@peter072562 ДС (ссылка)</div>
+    </div>
+
+    <div class="content-section">
+      <h2>Обращение через интернет</h2>
+      <div class="form-section">
+        <form method="post" action="/hotline">
+          <div class="form-group">
+            <label class="form-label" for="name">ФИО</label>
+            <input type="text" id="name" name="name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="organization">Организация</label>
+            <input type="text" id="organization" name="organization" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject">Тема обращения</label>
+            <select id="subject" name="subject" class="form-select" required>
+              <option value="">Выберите тему</option>
+              <option value="corruption">Коррупция</option>
+              <option value="violation">Нарушение прав</option>
+              <option value="complaint">Жалоба на действия должностных лиц</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Текст обращения</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Опишите суть проблемы..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Отправить обращение</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Основные направления работы</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Защита прав предпринимателей</h3>
+          <p>Осуществление надзора за соблюдением законодательства о защите прав юридических лиц и индивидуальных предпринимателей при проведении государственного контроля.</p>
+        </div>
+        <div class="info-card">
+          <h3>Противодействие коррупции</h3>
+          <p>Выявление и пресечение коррупционных правонарушений в сфере предпринимательской деятельности, защита от незаконного вмешательства.</p>
+        </div>
+        <div class="info-card">
+          <h3>Контроль за соблюдением законов</h3>
+          <p>Надзор за соблюдением федеральных законов, регулирующих предпринимательскую деятельность, защита от административных барьеров.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Полезная информация</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 10px; padding: 15px; background: #f7fafc; border-radius: 6px; border-left: 4px solid #667eea;">
+          <strong>Федеральный закон от 26.12.2008 № 294-ФЗ</strong><br>
+          <span style="color: #718096;">"О защите прав юридических лиц и индивидуальных предпринимателей при осуществлении государственного контроля (надзора)"</span>
+        </li>
+        <li style="margin-bottom: 10px; padding: 15px; background: #f7fafc; border-radius: 6px; border-left: 4px solid #667eea;">
+          <strong>Методические рекомендации</strong><br>
+          <span style="color: #718096;">По защите прав предпринимателей при проведении проверок</span>
+        </li>
+        <li style="margin-bottom: 10px; padding: 15px; background: #f7fafc; border-radius: 6px; border-left: 4px solid #667eea;">
+          <strong>Образцы документов</strong><br>
+          <span style="color: #718096;">Жалобы, заявления, ходатайства</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}

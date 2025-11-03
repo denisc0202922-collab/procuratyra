@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+{% block title %}Органы и организации прокуратуры{% endblock %}
+
+{% block content %}
+  <style>
+    .org-wrap { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      display: grid; 
+      gap: 24px; 
+      padding: 16px 0 24px 0; 
+    }
+    .org-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(102, 126, 234, 0.25);
+    }
+    .org-header h2 { margin: 0; font-size: 26px; font-weight: 700; }
+    .org-section { 
+      background: #fff; 
+      border-radius: 16px; 
+      padding: 20px; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+      border: 1px solid #eef2ff; 
+    }
+    .org-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .org-item { border: 1px solid #e3e8f5; border-radius: 12px; padding: 14px 16px; transition: box-shadow .2s, transform .2s; background:#fbfdff; }
+    .org-item:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); transform: translateY(-2px); }
+    .org-item__name { font-weight: 800; color: #0d47a1; font-size: 16px; margin: 0; }
+    .org-item__desc { color: #445; font-size: 14px; margin: 6px 0 0 0; }
+    .org-item__link { margin-top: 8px; display: inline-block; color: #2b57ff; text-decoration: none; border:1px solid #9db8ff; background:#e8f0ff; padding:6px 10px; border-radius: 8px; }
+    .org-item__link:hover { filter: brightness(.95); }
+    @media (max-width: 640px) { .org-header h2 { font-size: 22px; } }
+  </style>
+
+  <div class="org-wrap">
+    <div class="org-header">
+      <h2>Органы и организации прокуратуры</h2>
+    </div>
+
+    <section class="org-section" aria-label="Список подразделений и организаций">
+      {% if items and items|length > 0 %}
+        <ul class="org-list">
+          {% for it in items %}
+            <li class="org-item">
+              <p class="org-item__name">{{ it.name }}</p>
+              {% if it.description %}
+                <p class="org-item__desc">{{ it.description }}</p>
+              {% endif %}
+              {% if it.url %}
+                <a class="org-item__link" href="{{ it.url }}" target="_blank" rel="noopener">Перейти</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:#666; margin:0;">Пока нет записей. Добавьте через админ-панель.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}
+
+
